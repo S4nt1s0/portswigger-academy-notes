@@ -159,7 +159,7 @@ GET /static../app/settings.py          Nginx: "location /static" with "alias /sr
 GET /..;/manager/html                  proxy in front of Tomcat
 ```
 
-Use `curl --path-as-is` or Repeater, because browsers normalise `../`.
+Use `curl --path-as-is` or Repeater, because browsers normalize `../`.
 
 ### Inclusion is worse than reading
 

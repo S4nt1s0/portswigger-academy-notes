@@ -261,7 +261,7 @@ Rounding matters: buying many units of `0.004` may cost zero.
 
 A rule that is correct for one request may fail with twenty in parallel: coupons, withdrawals, invitations.
 
-### Email normalisation
+### Email normalization
 
 Test `Victim@example.com` against `victim@example.com`, dots and `+` in Gmail, Unicode characters and trailing spaces. Registration may see two users while password reset sees one.
 

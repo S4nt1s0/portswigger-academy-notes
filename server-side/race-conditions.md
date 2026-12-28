@@ -28,7 +28,7 @@ The methodology has three steps:
 
 **Good candidates:** coupons, gift cards, withdrawals, votes, invitations, attempt limits, email change, password reset, registration, 2FA.
 
-**In Burp Repeater:** create a group of tabs and choose *Send group in parallel*. With HTTP/2, Burp uses the single-packet attack, which completes 20-30 requests at the same instant and removes network jitter. With HTTP/1 it synchronises the last byte.
+**In Burp Repeater:** create a group of tabs and choose *Send group in parallel*. With HTTP/2, Burp uses the single-packet attack, which completes 20-30 requests at the same instant and removes network jitter. With HTTP/1 it synchronizes the last byte.
 
 | Problem | Solution |
 | --- | --- |

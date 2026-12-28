@@ -280,7 +280,7 @@ It only makes the identifier hard to guess. UUIDs leak through other API respons
 <details>
 <summary><code>/admin</code> returns <code>403</code>. Why does it matter which component answers?</summary>
 
-If the front end blocks the path, a difference in interpretation may avoid it: `X-Original-URL`, letter case, a trailing slash, encoding or request smuggling. If the application itself blocks it, those tricks rarely help, and it is better to look for the functions behind the panel that lack their own check.
+If the front-end blocks the path, a difference in interpretation may avoid it: `X-Original-URL`, letter case, a trailing slash, encoding or request smuggling. If the application itself blocks it, those tricks rarely help, and it is better to look for the functions behind the panel that lack their own check.
 
 </details>
 

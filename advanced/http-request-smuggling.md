@@ -550,14 +550,14 @@ In pipelining, the client sends two requests over its own connection and gets tw
 <details>
 <summary>Why test CL.TE before TE.CL with the timing technique?</summary>
 
-The TE.CL test sends an extra byte after the final chunk. If the site is in fact CL.TE, the front end forwards that byte and it stays on the back-end connection, where it can corrupt another user's request.
+The TE.CL test sends an extra byte after the final chunk. If the site is in fact CL.TE, the front-end forwards that byte and it stays on the back-end connection, where it can corrupt another user's request.
 
 </details>
 
 <details>
 <summary>The site supports HTTP/2. Why can it still be vulnerable?</summary>
 
-The front end may convert each request to HTTP/1.1 for the back end. HTTP/2 has its own message length, so a false `content-length`, a `transfer-encoding` header or a line break inside a value has no effect until the conversion. The ambiguity appears in the rewritten request.
+The front-end may convert each request to HTTP/1.1 for the back-end. HTTP/2 has its own message length, so a false `content-length`, a `transfer-encoding` header or a line break inside a value has no effect until the conversion. The ambiguity appears in the rewritten request.
 
 </details>
 

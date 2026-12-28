@@ -288,7 +288,7 @@ Many frameworks use it to build URLs when they are behind a proxy, and may give 
 <details>
 <summary>What does an absolute URL in the request line test?</summary>
 
-Whether two components choose the host from different places. The specification says that the host of an absolute URL takes priority over `Host`. If the front end validates one and the application or the router uses the other, the validation is avoided.
+Whether two components choose the host from different places. The specification says that the host of an absolute URL takes priority over `Host`. If the front-end validates one and the application or the router uses the other, the validation is avoided.
 
 </details>
 

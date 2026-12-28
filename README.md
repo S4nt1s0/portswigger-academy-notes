@@ -1,4 +1,4 @@
-# Web security notes
+# PortSwigger Academy notes (unofficial)
 
 Compact reference notes on web vulnerabilities: how to detect each one, how to exploit it with minimal payloads, and how to fix it.
 
@@ -17,6 +17,7 @@ They summarize the topics of the Web Security Academy by [PortSwigger](https://p
 - [Topics](#topics)
 - [Scope and limits](#scope-and-limits)
 - [Credits](#credits)
+- [License](#license)
 
 ## How to use these notes
 
@@ -148,3 +149,9 @@ Replace placeholders such as `TARGET`, `COLLABORATOR` and `EXPLOIT-SERVER` with 
 - The research articles listed under "References" belong to their authors.
 - PortSwigger, Burp Suite and Web Security Academy are names of PortSwigger Ltd, used here only to identify the source.
 - The notes were written with the help of AI. If you find a mistake, please open an issue.
+
+## License
+
+The original text of these notes is licensed under [CC BY-NC 4.0](LICENSE): you can share and adapt it for non-commercial purposes if you give credit.
+
+This license covers only the contributions of this project. It does not cover the material of PortSwigger or of any other third party, which keeps its own terms.

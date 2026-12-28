@@ -178,3 +178,35 @@ If the application extracts archives, an entry called `../../shell.php` may be w
 ### Avoiding false positives
 
 A different error for `../` only shows that a filter exists. Show the content of a file from outside the folder, and on a real target choose a harmless one.
+
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>The code resolves the path and checks that it starts with <code>/var/www/img</code>. What is missing?</summary>
+
+The final separator. `/var/www/img-private/file` also starts with that text. The comparison must use the base folder plus `/`, or a function that compares path components, always after resolving the path.
+
+</details>
+
+<details>
+<summary>What separates path traversal from local file inclusion?</summary>
+
+Path traversal reads or writes a file outside the intended folder. In local file inclusion, the application interprets the file, usually with PHP's `include()`. If the attacker controls the content of any local file, such as a log or a session, inclusion becomes code execution.
+
+</details>
+
+<details>
+<summary>Why does an Nginx <code>alias</code> without a trailing slash in <code>location</code> allow traversal?</summary>
+
+With `location /static` and `alias /srv/static/`, Nginx replaces only the prefix. The request `/static../app/config.py` becomes `/srv/static/../app/config.py`. The request path has no separate `../` segment, so normalization does not remove it.
+
+</details>
+
+<details>
+<summary>Can a correct <code>realpath</code> check still be bypassed?</summary>
+
+Yes, if an attacker can change the file system between the check and the use, for example by replacing a folder with a symbolic link. The same path is resolved twice, with different results. Opening the file relative to a directory handle without following links, or mapping identifiers to files on the server, avoids that gap.
+
+</details>

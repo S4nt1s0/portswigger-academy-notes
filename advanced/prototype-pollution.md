@@ -337,6 +337,38 @@ Recent versions protect some `child_process` calls. In a local test with Node.js
 - An injected property in the response may be a simple echo of the input, or mass assignment. For pollution, it must appear **in other objects** or in later requests that do not include it.
 - On the client, finding a source without a gadget usually has low impact. Say so in the report.
 
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>Why does <code>JSON.parse</code> with a <code>__proto__</code> key not cause pollution by itself?</summary>
+
+It creates an own property called `__proto__` and leaves the prototype unchanged. The problem comes later, when a merge function reads that key and uses it in a normal assignment, which reaches `Object.prototype`.
+
+</details>
+
+<details>
+<summary>How is pollution told apart from mass assignment?</summary>
+
+Mass assignment changes one object. Pollution changes all objects that lack that property. The evidence is an effect in a different object or in a later request that does not contain the payload, such as the indentation of every JSON response.
+
+</details>
+
+<details>
+<summary>Why is a filter for <code>__proto__</code> insufficient?</summary>
+
+`constructor.prototype` reaches the same object, and a filter that removes the text once can be avoided by nesting it. Safer options are an allowlist of keys, and objects that do not inherit: `Map` or `Object.create(null)`.
+
+</details>
+
+<details>
+<summary>The pollution is confirmed, but the known remote code execution payload fails. What does it mean?</summary>
+
+Only that this gadget is not available. Gadgets depend on the versions of Node.js and the libraries, and on the options that the code sets explicitly. The source is still a vulnerability, and must be reported with the impact that was demonstrated.
+
+</details>
+
 ## References
 
 - Widespread prototype pollution gadgets

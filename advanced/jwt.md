@@ -261,3 +261,35 @@ It sends many requests: limit the scope.
 - Reading the payload is not a vulnerability: it is not encrypted. It is only a problem if it contains secrets.
 - If the server responds 200 with an invalid token, check that the page really requires a session.
 - `alg: none` in the token means nothing until the server accepts **changed** claims.
+
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>Why does algorithm confusion work, and why does fixing the algorithm stop it?</summary>
+
+The library receives one key and lets the token choose how to use it. With `HS256`, the RSA public key becomes an HMAC secret that the attacker also knows. If the server accepts only `RS256`, the public key is never used as a secret.
+
+</details>
+
+<details>
+<summary>Why does a key made of one null byte work when <code>kid</code> points to <code>/dev/null</code>?</summary>
+
+The server reads an empty file, so its secret is an empty string. HMAC pads keys shorter than the block size with zero bytes. An empty key and a null byte become the same block, and the signatures match.
+
+</details>
+
+<details>
+<summary>What is the risk of sharing an <code>HS256</code> secret between several services?</summary>
+
+Every service that can verify tokens can also create them, so compromising the least protected one is enough to impersonate any user everywhere. With an asymmetric algorithm, only the issuer has the private key.
+
+</details>
+
+<details>
+<summary>How can a stateless token be revoked before it expires?</summary>
+
+It cannot, without adding some state. Common options are a short lifetime with a revocable refresh token, a list of rejected `jti` values, or a session version per user that is checked in each request. Each one trades part of the stateless design for control.
+
+</details>

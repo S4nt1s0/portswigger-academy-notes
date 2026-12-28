@@ -281,6 +281,38 @@ Unsafe YAML has the same effect (`yaml.load` with an unsafe loader). Machine lea
 - A chain with the wrong version may cause errors in the service. In production, ask before testing several in a row.
 - An error when changing the object proves that it is processed, not that it is exploitable. Show the interaction with Collaborator.
 
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>Why is checking the type after deserialization too late?</summary>
+
+Methods such as `readObject()` or `__wakeup()` run while the object is being rebuilt. The chain has finished before the application receives the result. The check must come first: a signature on the data, or a filter that rejects classes before they are created.
+
+</details>
+
+<details>
+<summary>Why is <code>URLDNS</code> a good first test in Java?</summary>
+
+It uses only classes from the JDK, so it does not depend on libraries, and its only effect is a DNS lookup. An interaction proves that the object was deserialized. It does not prove that code execution is possible, which needs a suitable chain.
+
+</details>
+
+<details>
+<summary>Does removing the vulnerable library fix the problem?</summary>
+
+No. It removes one known chain. Another dependency may provide a new one, now or after an update. The vulnerability is the deserialization of untrusted data, not the gadget.
+
+</details>
+
+<details>
+<summary>Is replacing native serialization with JSON always enough?</summary>
+
+Only if the JSON contains plain data. Libraries that read a class name from the document, such as Json.NET with `TypeNameHandling` or Jackson with polymorphic typing, can create objects chosen by the attacker. The expected type must be fixed in the code.
+
+</details>
+
 ## References
 
 - Top 10 web hacking techniques of 2018 (#6, PHAR deserialization)

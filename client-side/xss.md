@@ -442,6 +442,38 @@ Content-Security-Policy: require-trusted-types-for 'script'
 - Check `document.domain` or `origin`: running in a sandbox domain has little impact.
 - In stored XSS on real targets, use a payload visible only to you and delete it afterwards. Do not steal cookies from real users: `alert(document.domain)` or a harmless request is enough.
 
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>Why does a <code>&lt;script&gt;</code> tag inserted with <code>innerHTML</code> not run?</summary>
+
+The HTML standard marks scripts inserted that way as already processed. Elements with event handlers still work, such as `<img src=1 onerror=alert(1)>`, so it is not a protection.
+
+</details>
+
+<details>
+<summary>The session cookie is <code>HttpOnly</code>. How much does it reduce the impact?</summary>
+
+Only the theft of the cookie. The script can still read pages, take CSRF tokens, send requests as the victim and record what they type, as long as the page is open.
+
+</details>
+
+<details>
+<summary>Input is inside a JavaScript string, and quotes and backslashes are escaped correctly. Why may <code>&lt;/script&gt;</code> still work?</summary>
+
+The HTML parser looks for the end of the script block before the JavaScript parser runs, and it does not know about strings. The block ends there, and what follows is new HTML. Characters such as `<` must be written as `\u003c` in that context.
+
+</details>
+
+<details>
+<summary>How can a CSP with nonces and <code>strict-dynamic</code> still be bypassed?</summary>
+
+Through code that is already trusted. If a script with a valid nonce creates another script from data that an attacker controls, `strict-dynamic` allows it. A reused nonce, or a missing `base-uri` with relative script paths, also breaks the policy. CSP limits the damage of an injection, but does not fix it.
+
+</details>
+
 ## References
 
 - alert() is dead, long live print()

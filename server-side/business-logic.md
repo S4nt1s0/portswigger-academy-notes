@@ -269,6 +269,38 @@ Test `Victim@example.com` against `victim@example.com`, dots and `+` in Gmail, U
 
 Explain the rule that should hold, the steps that break it and the loss in business terms. Without that, the finding looks like odd behaviour. On real targets use the smallest amount possible, and do not complete fraudulent orders without permission.
 
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>Why do scanners miss business logic flaws?</summary>
+
+There is no signature or error: every request is valid and the response is a normal `200`. Finding them needs knowledge of what should happen, to compare it with what does happen.
+
+</details>
+
+<details>
+<summary>Each field is validated correctly. How can the order still be wrong?</summary>
+
+The rule may only make sense across fields or requests. For example, the total must be positive and is checked, but a negative quantity of one product lowers the price of another. Validation has to cover the invariants of the whole operation, not only the format of each value.
+
+</details>
+
+<details>
+<summary>How can a function that encrypts data break a system with a strong algorithm?</summary>
+
+It may act as an encryption oracle: it encrypts data chosen by the user and shows the result, which is then accepted elsewhere, for example as a session cookie. The algorithm is not broken. The fault is using the same key for different purposes. Separate keys and authenticated encryption that includes the context prevent it.
+
+</details>
+
+<details>
+<summary>How should a multi-step process be protected against skipped or repeated steps?</summary>
+
+With a state machine on the server that lists the permitted transitions and checks the current state in each request. The final step must validate everything again, because the cart, price or permissions may have changed since the earlier checks. The transition must also be atomic, or a race condition can repeat it.
+
+</details>
+
 ## References
 
 - Splitting the Email Atom: Exploiting Parsers to Bypass Access Controls

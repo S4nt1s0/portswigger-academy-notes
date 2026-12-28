@@ -307,6 +307,38 @@ If the application validates the IP and then resolves the name again to connect,
 - A DNS lookup alone is weak evidence. Look for HTTP, or show a measurable difference between internal hosts.
 - A feature that fetches external URLs by design is not a finding by itself. Show access to something internal.
 
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>Why is a DNS interaction weak evidence of SSRF?</summary>
+
+It only shows that something resolved the name. That can be a resolver, a security product or a validation step that never connects. An HTTP request from the server's own address proves that a connection was made.
+
+</details>
+
+<details>
+<summary>What does IMDSv2 stop, and what does it not stop?</summary>
+
+It needs a `PUT` to obtain a token and then a header with that token, so an SSRF that controls only the URL of a `GET` cannot use it. It does not help if the attacker controls the method and headers, or already runs code on the machine. IMDSv1 must also be disabled, because both can be active.
+
+</details>
+
+<details>
+<summary>The application resolves the host, confirms that the IP is public and then requests the URL. What is wrong?</summary>
+
+The HTTP client resolves the name again. A domain with a very short TTL can return a public address first and an internal one later (DNS rebinding). The connection must use the validated address, and each redirect needs the same check.
+
+</details>
+
+<details>
+<summary>Why should the network restrict outbound traffic if the URL validation is correct?</summary>
+
+Validation depends on two components reading the URL in the same way, and on every feature using it. A parser difference, a new library or an overlooked PDF generator is enough to avoid it. Limiting which systems the service can reach reduces the impact of that failure.
+
+</details>
+
 ## References
 
 - A new era of SSRF (Top 10 web hacking techniques of 2017)

@@ -196,3 +196,35 @@ The OWASP Top 10 for LLM Applications helps to classify findings.
 - **Models invent things.** A supposed "system prompt" or a password in the answer proves nothing. Repeat it in new conversations and check it against real data.
 - The model saying "done" does not mean the function was called.
 - Getting an odd or rude answer is rarely a security vulnerability. Look for access to data or actions.
+
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>Why is there no equivalent of prepared statements for prompt injection?</summary>
+
+A prepared statement separates code from data before execution. A model receives instructions and data as one sequence of text, and roles or separators only influence it. The defence is to limit what the model can do, not to rely on detecting every malicious text.
+
+</details>
+
+<details>
+<summary>The model's functions run with the user's own permissions. Why is that not sufficient?</summary>
+
+It stops direct abuse, but not indirect injection. There, the text comes from the attacker and the action runs in the victim's session, with permissions the victim really has. Sensitive actions need a confirmation outside the chat that shows exactly what will be done.
+
+</details>
+
+<details>
+<summary>How can a chat leak data if the model has no network access?</summary>
+
+Through the client. If the chat displays Markdown, the model can write an image whose URL contains the data, and the victim's browser requests it. A restrictive `img-src` and an allowlist of image domains reduce that channel.
+
+</details>
+
+<details>
+<summary>How is a real leak told apart from an invented answer?</summary>
+
+By checking it against something independent. The same value should appear in new conversations, match real data from an account of the tester, or cause an effect that the server records. A convincing text alone, such as a supposed system prompt, is not evidence.
+
+</details>

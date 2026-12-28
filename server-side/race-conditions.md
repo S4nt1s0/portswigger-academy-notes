@@ -226,6 +226,38 @@ Suspicious patterns: `if` followed by a separate `UPDATE`, `get_or_create` witho
 
 Parallel requests can leave inconsistent data or real charges. Use your own accounts, small amounts and few requests, and tell the client.
 
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>Does a database transaction always prevent a race condition?</summary>
+
+No. At *read committed*, a common default, two transactions can read the same value before either one writes. The solution is a condition in the write itself (`WHERE used = FALSE`), a row lock, a unique constraint, or serializable isolation with retries.
+
+</details>
+
+<details>
+<summary>What problem does the single-packet attack solve?</summary>
+
+Network jitter. Several HTTP/2 requests are sent almost complete, and one packet carries the last fragment of all of them. They finish arriving together, so only the server's internal timing remains.
+
+</details>
+
+<details>
+<summary>The requests are sent in parallel but processed one after another. What may be happening?</summary>
+
+The framework may lock the session, as PHP does with its default session handler. Using a different session for each request removes that lock. A sequential result with one session therefore does not prove that the function is safe.
+
+</details>
+
+<details>
+<summary>Why does a lock in application memory fail in production?</summary>
+
+It protects only one process. With several workers or servers, each one has its own lock. The control must be in the resource they share, normally the database. A distributed lock also needs care: if it expires during a slow operation, two processes may believe they hold it.
+
+</details>
+
 ## References
 
 - Smashing the state machine: The true potential of web race conditions

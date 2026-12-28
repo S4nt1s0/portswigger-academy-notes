@@ -300,3 +300,35 @@ Request several tokens in a row and compare them. Look for timestamps, counters 
 ### Avoiding false positives
 
 User enumeration on its own is often accepted as low severity or informational. It is worth more when you combine it with a missing attempt limit.
+
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>How can usernames be enumerated when the error message is always the same?</summary>
+
+Compare status codes, response length, headers, redirects and time. If the server computes the hash only when the user exists, valid users take longer, and a long password can increase the difference with some algorithms. Registration and password reset often reveal what the login hides.
+
+</details>
+
+<details>
+<summary>Why is account lockout an incomplete defence?</summary>
+
+It slows brute force against one account, but password spraying tries one password on many accounts and stays below the limit. It may also reveal which users exist, and lets an attacker lock others out. Combining limits per account and per IP, leaked-password checks and MFA covers more cases.
+
+</details>
+
+<details>
+<summary>Why do passkeys resist phishing when TOTP codes do not?</summary>
+
+The browser binds the passkey to the site's domain, so it does not offer or sign with it on a different one. A TOTP code is only a number: the victim can type it into a fake page, which relays it in real time.
+
+</details>
+
+<details>
+<summary>The 2FA code is random, short-lived and rate-limited. How can the second factor still fail?</summary>
+
+The weakness may be in the state between the steps. The session may already be authenticated after the password, the account may come from a cookie the client can edit, or another path (API, password reset, "remember this device") may not ask for the code. The server must keep a "partially authenticated" state that gives access to nothing except the second step.
+
+</details>

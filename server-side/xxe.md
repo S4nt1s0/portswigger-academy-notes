@@ -273,6 +273,38 @@ With `file:///`, some Java parsers return the list of files when the path is a f
 
 A DNS interaction may come from a security product that scans URLs. Confirm with HTTP, checking the `User-Agent` (for example `Java/1.8`), or by exfiltrating the server's hostname.
 
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>Why does blind exfiltration usually need an external DTD?</summary>
+
+The content of the file has to be placed inside a URL, by using a parameter entity within the definition of another entity. The XML specification does not allow that in the internal subset, but it does in an external DTD.
+
+</details>
+
+<details>
+<summary>How can a file be read if the server has no outbound access?</summary>
+
+Through an error message. A DTD that already exists on the server is loaded, and one of its entities is redefined to cause an error that includes the content of the file. It needs a known DTD path and visible parser errors.
+
+</details>
+
+<details>
+<summary>Is disabling external general entities enough?</summary>
+
+No. Parameter entities and the loading of external DTDs can still produce requests, and XInclude is a separate feature. Internal entities also remain available for denial of service. Rejecting any `DOCTYPE` covers most of this, and XInclude must stay disabled.
+
+</details>
+
+<details>
+<summary>Why is an API that uses only JSON worth testing for XXE?</summary>
+
+Some frameworks choose the parser from the `Content-Type`, so the same endpoint may accept XML that nobody intended to support. XML is also present in SVG, Office documents and SAML messages.
+
+</details>
+
 ## References
 
 - Top 10 web hacking techniques of 2018 (#7, local DTD reuse)

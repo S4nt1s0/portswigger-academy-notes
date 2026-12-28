@@ -30,6 +30,7 @@ The [Quick reference](#quick-reference) maps common observations to the related 
 | How to fix or prevent it | Measures, with vulnerable and fixed code in most notes |
 | Techniques and payloads | When each technique applies, how to identify it, and a minimal payload |
 | Beyond the Academy | Extra techniques, tools and common false positives |
+| Review questions | Questions with short answers on causes, limits and defences. Click one to see its answer |
 | References | PortSwigger research cited by the topic, by title, when there is any |
 
 Replace placeholders such as `TARGET`, `COLLABORATOR` and `EXPLOIT-SERVER` with your own values. Each note lists the ones it uses.

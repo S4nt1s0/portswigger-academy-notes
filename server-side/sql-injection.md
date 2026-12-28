@@ -384,6 +384,38 @@ Look for raw query helpers in source code: `raw()`, `extra()`, `whereRaw()`, `Se
 - A WAF that blocks `'` also produces a "different response".
 - An error 500 alone may be a failed type conversion, not an injection. Confirm with `''` or a true/false pair.
 
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>Why do prepared statements work, and what do they not cover?</summary>
+
+The structure of the query is fixed before the values arrive, so a value is never read as SQL. They do not cover table names, column names or `ASC` and `DESC`, which cannot be parameters, and they do not help if text is still concatenated into the statement. Those parts need an allowlist.
+
+</details>
+
+<details>
+<summary>How can an injection in <code>ORDER BY</code> be exploited if <code>UNION</code> is not possible there?</summary>
+
+The position accepts an expression. A `CASE` that sorts by one column or another according to a condition gives a boolean channel through the order of the rows. An error or a delay inside the expression can also work, depending on the database.
+
+</details>
+
+<details>
+<summary>Why is second-order SQL injection hard to detect?</summary>
+
+The input is stored safely, and the fault appears later, when another function reads the value and concatenates it into a query. The request that injects and the one that fails are different, so a scanner that looks only at the immediate response misses it. Data from the database must be treated as untrusted too.
+
+</details>
+
+<details>
+<summary>Why is <code>OR 1=1</code> a poor test on a real system?</summary>
+
+The same value may reach an `UPDATE` or `DELETE`, where a condition that is always true affects every row. It can also return a huge result. A pair such as `AND 1=1` and `AND 1=2` proves the same without widening the selection.
+
+</details>
+
 ## References
 
 - SQL injection cheat sheet

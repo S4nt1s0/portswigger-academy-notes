@@ -217,3 +217,35 @@ If passwords are stored correctly, extracting them gives you only a hash. Look f
 ### Tools
 
 `NoSQLMap` automates part of the work, but Intruder with `$regex` is usually enough and generates less traffic.
+
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>How does operator injection differ from SQL injection?</summary>
+
+SQL injection changes the text of a query. Operator injection changes its structure: an object such as `{"$ne": ""}` arrives where a string was expected, and no special character needs escaping. That is why checking the type is the key defence.
+
+</details>
+
+<details>
+<summary>Does <code>{"$ne": ""}</code> bypass a login that stores hashed passwords?</summary>
+
+Normally not. The application finds the user and compares the hash in its own code, so the operator never reaches the comparison. An operator in the username field can still select an account, and `$regex` may extract other fields, such as a reset token.
+
+</details>
+
+<details>
+<summary>Does moving from Express 4 to Express 5 fix operator injection?</summary>
+
+Only in part. The default query string parser no longer converts `user[$ne]=x` into an object. JSON bodies still accept nested objects, and so do forms if the `extended` option is on. The application has to validate types in every input.
+
+</details>
+
+<details>
+<summary>If server-side JavaScript is disabled, is data extraction still possible?</summary>
+
+Yes. `$regex` is a query operator and does not need JavaScript. If the response differs between a match and no match, `^a`, `^b` and so on reveal a value one character at a time. Disabling JavaScript removes `$where`, not the injection.
+
+</details>

@@ -248,3 +248,35 @@ Check whether the upload URL is guessable or accessible without a session. It is
 ### On a real engagement
 
 Upload something harmless that proves execution, use a random file name, and never leave a web shell accessible. Note the path, delete the file and mention it in the report.
+
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>Why is it not enough to check the <code>Content-Type</code> and the first bytes of a file?</summary>
+
+The client controls both. A polyglot can be a valid image and contain PHP code at the same time. What decides execution is the final name, the location and the configuration of the server in that folder.
+
+</details>
+
+<details>
+<summary>A PHP file uploads correctly but is returned as text. What does that show?</summary>
+
+The upload works, but that folder does not run PHP. The next checks are writing to another folder through the file name, other extensions, a configuration file such as `.htaccess`, and a local file inclusion that loads the uploaded file.
+
+</details>
+
+<details>
+<summary>Why serve user files from a different domain?</summary>
+
+An SVG or HTML file opened directly runs scripts with the origin of the domain that serves it. On a separate site, that script cannot use the application's session or read its data. `Content-Disposition: attachment` and `X-Content-Type-Options: nosniff` add protection, but do not replace the separation.
+
+</details>
+
+<details>
+<summary>The name, extension and content are validated, and nothing is executed in the folder. What can still go wrong?</summary>
+
+The software that processes the file: image libraries, document converters, antivirus and archive extraction. A ZIP entry named `../../path/file` can write outside the destination (Zip Slip), and a small archive can expand to a huge size. Processing needs isolation, limits and a check of each resolved path.
+
+</details>

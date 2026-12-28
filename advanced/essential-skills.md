@@ -178,3 +178,35 @@ for name, value in all_forms("<a>").items():
 - It does not understand business logic or permissions between users.
 - It can create, change or delete data. Exclude dangerous functions before scanning.
 - Verify each result manually before reporting it.
+
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>When does double URL encoding avoid a filter?</summary>
+
+Only when one component decodes and checks the value, and a later one decodes it again. `%252e` is then seen as `%2e` by the filter and used as a dot afterwards. With a single decoding step it is just text.
+
+</details>
+
+<details>
+<summary>Why must decoding happen before validation, and only once?</summary>
+
+The validated value and the used value must be the same. If something is decoded after the check, the check was applied to different data. Decoding repeatedly "to be safe" also changes legitimate values and may disagree with the next component.
+
+</details>
+
+<details>
+<summary>How can the rule of an unknown filter be found?</summary>
+
+Send one character or word at a time and record whether it is blocked, removed, encoded or left unchanged. Then combine the results. This shows the logic of the filter with few requests, while a long list of payloads only shows that some fail.
+
+</details>
+
+<details>
+<summary>Why may a scanner miss an injection in a value such as <code>user:token</code>?</summary>
+
+It may replace the whole value, so the application rejects the structure before the payload reaches the vulnerable part. Marking only one component as the insertion point keeps the rest valid. The same applies to nested formats, such as JSON inside Base64.
+
+</details>

@@ -251,6 +251,38 @@ With `/device_authorization`, the attacker generates a code and convinces the vi
 - A `redirect_uri` that accepts another path on the same domain needs a second fault to have impact.
 - `client_id` is public. `client_secret` is not: if it appears in JavaScript or in a mobile application, report it.
 
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>What does each of <code>state</code>, PKCE and <code>nonce</code> protect?</summary>
+
+`state` ties the response to the browser session that started the flow, against CSRF. PKCE ties the code to the client that requested it, so a stolen code cannot be exchanged without the verifier. `nonce` ties the `id_token` to that login, against replay and injection of tokens.
+
+</details>
+
+<details>
+<summary>Why does PKCE not stop code theft through a weak <code>redirect_uri</code>?</summary>
+
+The attacker starts the flow in their own session, so the application stores a verifier that matches the challenge. The victim only authorizes that request. The stolen code is then used in the attacker's session, where everything matches. The exact comparison of `redirect_uri` is what prevents it.
+
+</details>
+
+<details>
+<summary>Why is a valid access token not proof of identity?</summary>
+
+It shows that some user granted access to some application. If the client accepts any valid token, a malicious application can reuse the tokens of its own users to log in as them elsewhere. An `id_token` with a checked `aud` is designed for this purpose.
+
+</details>
+
+<details>
+<summary>Why should accounts be linked by <code>iss</code> and <code>sub</code> instead of email?</summary>
+
+An email can be unverified, change or be assigned to another person, and not all providers check it. `sub` is stable and unique within one issuer, so both values are needed. Linking by email alone allows account takeover through a provider that accepts unverified addresses.
+
+</details>
+
 ## References
 
 - Hidden OAuth Attack Vectors

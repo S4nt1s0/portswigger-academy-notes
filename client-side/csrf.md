@@ -261,3 +261,35 @@ It works only if the server does not check the `Content-Type`. Also test `applic
 - If authentication uses `Authorization: Bearer`, there is no classic CSRF: the browser does not add it by itself.
 - Firefox and Safari have different defaults and tracking protection. Say which browser and version you used.
 - CSRF without effect, such as changing the language, is usually not a valid finding.
+
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>Why does <code>SameSite=Strict</code> not stop an attack from a sibling subdomain?</summary>
+
+`SameSite` compares the registrable domain, not the origin. `blog.example.com` and `app.example.com` are the same site, so an XSS or a subdomain takeover on one can send requests with the cookies of the other. Tokens or an exact check of `Origin` cover that case.
+
+</details>
+
+<details>
+<summary>Can an endpoint that expects JSON be vulnerable to CSRF?</summary>
+
+Yes, if it accepts the same body with another content type. A form can send JSON-like text as `text/plain` without a preflight. If the server requires `application/json`, a cross-origin request needs a preflight that it can refuse.
+
+</details>
+
+<details>
+<summary>What is the weakness of a token that is only compared with a cookie?</summary>
+
+The server checks that two values match, not that it issued them. An attacker who can write a cookie, for example from a subdomain or through CRLF injection, sets both values. The token must be tied to the session, for example with an HMAC, and the `__Host-` prefix stops subdomains from setting that cookie.
+
+</details>
+
+<details>
+<summary>Why can a <code>Lax</code> cookie still be sent in a cross-site request that changes data?</summary>
+
+`Lax` allows top-level navigation with safe methods, so it fails if the application changes data with `GET` or accepts a method override. In Chrome, a cookie without an explicit attribute is also sent in cross-site `POST` navigation for two minutes after it is set.
+
+</details>

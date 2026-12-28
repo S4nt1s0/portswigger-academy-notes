@@ -265,3 +265,35 @@ UUID version 1 contains time and MAC address, so it can be predicted. MongoDB Ob
 - Make sure the data is really private and not visible to everyone by design.
 - A `200` may contain an error message, or your own data. Compare the content.
 - Use only your own accounts as victim, and stop at the first proof.
+
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>Why is a random UUID not an access control?</summary>
+
+It only makes the identifier hard to guess. UUIDs leak through other API responses, shared links, emails and logs, and the server still returns the object to anyone who has the value. The leak changes the severity of the finding, not its cause: the missing ownership check.
+
+</details>
+
+<details>
+<summary><code>/admin</code> returns <code>403</code>. Why does it matter which component answers?</summary>
+
+If the front end blocks the path, a difference in interpretation may avoid it: `X-Original-URL`, letter case, a trailing slash, encoding or request smuggling. If the application itself blocks it, those tricks rarely help, and it is better to look for the functions behind the panel that lack their own check.
+
+</details>
+
+<details>
+<summary>Should the server return <code>403</code> or <code>404</code> for another user's object?</summary>
+
+`404` avoids confirming that the object exists, which matters when identifiers are guessable. Consistency is the important part: if missing objects return `404` and forbidden ones return `403`, the difference allows enumeration.
+
+</details>
+
+<details>
+<summary>Why do ownership checks written in each controller tend to fail over time?</summary>
+
+Each new endpoint, export or API version has to remember the check, and one omission is enough. It is safer to deny by default and to put the rule where data is read, for example with the owner in the query (`WHERE id = ? AND owner_id = ?`), a central policy layer or row-level security in the database. Automated tests with a second user detect regressions.
+
+</details>

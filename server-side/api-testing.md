@@ -246,6 +246,38 @@ Respect the rate limit agreed for the engagement.
 
 A field accepted without error may simply be ignored. Read the object again and check that it really changed.
 
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>How can mass assignment be found without the source code?</summary>
+
+Compare the fields that `GET` returns with those that `POST` or `PATCH` accept, and send the extra ones. Then read the object again: a `200` response does not prove that the field was stored. A field that is ignored and one that is rejected also give different information about the binding.
+
+</details>
+
+<details>
+<summary>What distinguishes server-side parameter pollution from ordinary parameter tampering?</summary>
+
+The value changes the structure of a second, internal request that the client never sees. `%26` may add a parameter, `%23` may cut off the rest, and `../` may change the path. The fix is to encode the value for the exact place where it is inserted, not only to validate the external request.
+
+</details>
+
+<details>
+<summary>Why can changing the <code>Content-Type</code> open a new attack surface?</summary>
+
+It may select a different parser, with different validation. JSON to XML can expose XXE, and JSON to a form can remove the CORS preflight that was stopping CSRF. Filters and WAFs may also inspect only one format.
+
+</details>
+
+<details>
+<summary>Can an API check object ownership correctly and still have broken authorization?</summary>
+
+Yes. The user may be allowed to access the object but not all of its properties. Returning `passwordHash`, or accepting `role` in an update of the user's own profile, is broken object property level authorization. Function-level checks are a third, separate layer: each one needs its own test.
+
+</details>
+
 ## References
 
 - Backslash Powered Scanning: hunting unknown vulnerability classes

@@ -200,6 +200,38 @@ Windows:  whoami /all & ver & ipconfig /all & netstat -an & tasklist
 
 Test delays with at least two different values. For DNS, the interaction must contain data only the server knows, such as its hostname, so you can rule out a component that merely resolves domains it finds in text.
 
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>A program is called with a list of arguments and without a shell. Is it safe?</summary>
+
+Separators such as `;` have no effect, but argument injection remains: a value that starts with `-` may be read as an option. Some programs have options that write files or run other commands. The value needs an allowlist, and `--` before it if the program supports it.
+
+</details>
+
+<details>
+<summary>Why does placing <code>--</code> before the value not always solve argument injection?</summary>
+
+Not all programs support it, and it only affects positional arguments. It does not help if the value is part of an option, or if the program gives a special meaning to the argument itself, such as a URL with an unexpected scheme or a file name with `@`.
+
+</details>
+
+<details>
+<summary>How can a blind injection be confirmed without false positives?</summary>
+
+Use a delay that scales: if `sleep 5` and `sleep 10` give proportional times over several attempts, network noise is unlikely. A DNS interaction with a unique name confirms it independently, and often works where outbound HTTP is blocked.
+
+</details>
+
+<details>
+<summary>What is the difference between command injection and code injection?</summary>
+
+In command injection, the input reaches the operating system's shell. In code injection, the application's own language evaluates it, for example with `eval()`. The second can often lead to the first, but the causes and the fixes are different.
+
+</details>
+
 ## References
 
 - Hunting asynchronous vulnerabilities

@@ -199,6 +199,38 @@ done < urls.txt
 - `*` with `true` looks serious, but browsers reject it.
 - Demonstrate reading **private** data from another origin, with a browser and your own account.
 
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>Does a strict CORS policy protect an endpoint that changes data?</summary>
+
+Not by itself. CORS decides whether a script can read the response. A simple request, such as a form `POST`, reaches the server and has its effect anyway. Only requests that need a preflight are stopped before they are sent.
+
+</details>
+
+<details>
+<summary>Why is it dangerous to trust the <code>null</code> origin?</summary>
+
+Any site can produce it with a sandboxed iframe that lacks `allow-same-origin`. Allowing `null` with credentials is close to allowing every origin.
+
+</details>
+
+<details>
+<summary>The API reflects any <code>Origin</code> and allows credentials. When is it still not exploitable from another site?</summary>
+
+When the browser does not send the session: cookies with `SameSite=Lax` or `Strict`, third-party cookie blocking, or a token in a header. An attack from a sibling subdomain may still work, because `SameSite` uses the site and CORS uses the origin.
+
+</details>
+
+<details>
+<summary>Why does a dynamic allowlist need <code>Vary: Origin</code>?</summary>
+
+The response depends on a request header that is not part of the cache key by default. Without `Vary`, a cache may serve one origin's header to another. It must be sent even when the origin is rejected, because that response can be stored too.
+
+</details>
+
 ## References
 
 - Exploiting CORS misconfigurations for Bitcoins and bounties

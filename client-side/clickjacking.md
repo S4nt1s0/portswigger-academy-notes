@@ -162,3 +162,35 @@ A variant that does not use iframes, so `X-Frame-Options` and `frame-ancestors` 
 
 - A missing header, without a sensitive action on that page, is usually informative or not accepted by programs.
 - Show the complete action with your own account, from another domain and with the current version of the browser.
+
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>Why does a CSRF token not prevent clickjacking?</summary>
+
+The request comes from the real page, with the real token. The attacker forges nothing: the victim clicks a legitimate button without seeing it.
+
+</details>
+
+<details>
+<summary>Why is a frame-busting script not a reliable defence?</summary>
+
+The attacker can load the page in an iframe with `sandbox="allow-forms"`. The script does not run, but the form still works. The control has to be in a header that the browser enforces, such as `frame-ancestors`.
+
+</details>
+
+<details>
+<summary>What happens if a page sends both <code>X-Frame-Options</code> and <code>frame-ancestors</code>?</summary>
+
+Browsers that support `frame-ancestors` ignore `X-Frame-Options`, so a weak policy cancels a strict header. `frame-ancestors` also has no effect in a `<meta>` tag: it must be sent as a header.
+
+</details>
+
+<details>
+<summary>Why does DoubleClickjacking avoid both framing headers and <code>SameSite</code> cookies?</summary>
+
+It uses windows, not frames, so the framing headers do not apply. The sensitive page is opened with top-level navigation, which includes `Lax` cookies. The defence has to be in the page, for example keeping the button disabled until there is a real user gesture.
+
+</details>

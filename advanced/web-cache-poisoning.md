@@ -346,6 +346,38 @@ CDNs have one cache per region: your test may not appear in another country.
 - Check that the second request, **without** the header, receives the content.
 - If your browser already had the page, the result may come from its local cache.
 
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>Why can a cache make an "unexploitable" XSS exploitable?</summary>
+
+An XSS in a request header needs the victim's browser to send that header, which an attacker normally cannot force. If the header is not in the cache key, the attacker sends it once and the stored response reaches everyone who requests the normal URL.
+
+</details>
+
+<details>
+<summary>What is the common cause of parameter cloaking and "fat GET" requests?</summary>
+
+The cache and the application read the same request differently. In cloaking, they split the parameters at different characters. In a fat GET, the application reads a body that the cache ignores. In both, the key describes a harmless request and the response belongs to another one.
+
+</details>
+
+<details>
+<summary>Why is it risky to exclude a parameter from the cache key?</summary>
+
+If the application still reads it, the parameter becomes an unkeyed input. The safe way is to remove it from the request before it reaches the application, so that the key and the response depend on the same data.
+
+</details>
+
+<details>
+<summary>Why does a cache buster not make every test safe?</summary>
+
+It only separates entries in a cache that uses it in the key. An application with an internal cache of page fragments may store the poisoned part and show it on every page. Tests should use only a domain controlled by the tester, never one that others could register.
+
+</details>
+
 ## References
 
 - Practical Web Cache Poisoning

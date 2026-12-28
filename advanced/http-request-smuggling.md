@@ -536,6 +536,38 @@ Transfer_Encoding: chunked
 - An isolated delay can come from the network. Compare it with a well-formed request, several times.
 - For HTTP/1 tunnelling, two responses do not prove anything. In HTTP/2, an HTTP/1 response inside the body does.
 
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>How is request smuggling told apart from normal pipelining?</summary>
+
+In pipelining, the client sends two requests over its own connection and gets two responses, which is correct behaviour. Smuggling is shown when the prefix affects a request sent over a different client connection. For CL.0 and client-side desync, which reuse a connection, the evidence is that the server treats a declared body as a new request.
+
+</details>
+
+<details>
+<summary>Why test CL.TE before TE.CL with the timing technique?</summary>
+
+The TE.CL test sends an extra byte after the final chunk. If the site is in fact CL.TE, the front end forwards that byte and it stays on the back-end connection, where it can corrupt another user's request.
+
+</details>
+
+<details>
+<summary>The site supports HTTP/2. Why can it still be vulnerable?</summary>
+
+The front end may convert each request to HTTP/1.1 for the back end. HTTP/2 has its own message length, so a false `content-length`, a `transfer-encoding` header or a line break inside a value has no effect until the conversion. The ambiguity appears in the rewritten request.
+
+</details>
+
+<details>
+<summary>Does disabling back-end connection reuse solve the problem?</summary>
+
+It stops one user's bytes from reaching another user's request. Request tunnelling remains possible: a hidden request inside the attacker's own can avoid front-end controls or reveal internal headers. The real fix is that both servers agree on the length, and reject ambiguous requests.
+
+</details>
+
 ## References
 
 - HTTP desync attacks: Request smuggling reborn

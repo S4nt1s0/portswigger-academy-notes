@@ -272,3 +272,35 @@ curl -s https://TARGET/mcp \
 - A listed tool is not necessarily callable, and the opposite. Try it.
 - Being able to list tools without a token may be intentional. What matters is what you can execute.
 - Before calling tools that delete or send something, use a test account.
+
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>Why test the tools directly instead of through the assistant?</summary>
+
+The model may refuse, change the arguments or claim that it called a tool when it did not. Direct JSON-RPC requests are repeatable and show the behaviour of the server, which is where authorization has to be.
+
+</details>
+
+<details>
+<summary>Why must an MCP server reject a valid token issued for another service?</summary>
+
+A correct signature proves who issued the token, not whom it was meant for. If the audience is not checked, any service that receives a user's token can use it against the MCP server. For the same reason, the server must not forward the user's token to other APIs.
+
+</details>
+
+<details>
+<summary>Why does PKCE not stop the attack based on dynamic client registration?</summary>
+
+PKCE proves that whoever exchanges the code also started the flow. Here the attacker's registered client starts it, so it knows the verifier. The fault is remembering consent by client name, which the attacker can copy. Consent must be tied to the `client_id`.
+
+</details>
+
+<details>
+<summary>How can a website reach an MCP server that listens only on <code>127.0.0.1</code>?</summary>
+
+Through DNS rebinding. The attacker's domain first resolves to their server and then to `127.0.0.1`, so the browser treats the local service as the same origin. Validating `Origin` and `Host`, and requiring authentication, prevents it.
+
+</details>

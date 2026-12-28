@@ -164,6 +164,38 @@ Rate limits usually apply to HTTP requests, not messages. A WebSocket login or c
 
 Accepting any `Origin` matters only if the connection has a session by cookies **and** gives access to private data or actions.
 
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>Why is cross-site WebSocket hijacking worse than ordinary CSRF?</summary>
+
+The attacker's page keeps the connection open, so it can send messages and read the replies. Ordinary CSRF only sends.
+
+</details>
+
+<details>
+<summary>The <code>Origin</code> header can be forged. Why is checking it a valid defence?</summary>
+
+The threat is a page in the victim's browser, and scripts there cannot change `Origin`. An attacker with their own client can forge it, but does not have the victim's cookies.
+
+</details>
+
+<details>
+<summary>Do the same-origin policy and CORS protect the handshake?</summary>
+
+No. The browser allows a WebSocket connection to another origin without a preflight and without checking CORS headers. The server has to validate `Origin` or a token. `SameSite` cookies help, but not against sibling subdomains.
+
+</details>
+
+<details>
+<summary>The handshake is authenticated correctly. What can still be missing?</summary>
+
+Authorization in each message. A user may subscribe to another user's channel, call administrator actions, or keep the connection after logging out or losing a role. The server must check each operation, and close the connection when the session ends.
+
+</details>
+
 ## References
 
 - OAST: out-of-band application security testing

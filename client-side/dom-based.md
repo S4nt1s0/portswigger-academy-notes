@@ -239,3 +239,35 @@ Check the opposite direction too: a page that sends tokens with `postMessage(dat
 - An open redirection alone is often low severity. Look for a chain: OAuth, SSRF or `javascript:`.
 - Modern browsers encode `location.search` and `location.hash`, so the payload may arrive encoded and not work.
 - Chrome disables the `document.domain` setter by default, and `executeSql()` no longer exists in current browsers.
+
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>Why can a DOM-based payload be invisible to the server and the WAF?</summary>
+
+The browser does not send the part of the URL after `#`. If the source is the fragment, `window.name` or a web message, the payload never leaves the browser, and server logs show a normal request.
+
+</details>
+
+<details>
+<summary>What makes an <code>event.origin</code> check unsafe?</summary>
+
+Partial comparison. `indexOf('example.com')` accepts `example.com.evil.net`, and `endsWith('example.com')` accepts `evilexample.com`. The check must compare the complete origin. The data must also be handled as untrusted, because an XSS on the trusted origin can send messages.
+
+</details>
+
+<details>
+<summary>How can HTML without scripts change the behaviour of JavaScript?</summary>
+
+Through DOM clobbering. Elements with `id` or `name` create properties in `window` or `document`, so an injected link can take the place of an undefined variable such as `window.config`. It matters because sanitizers may allow those attributes.
+
+</details>
+
+<details>
+<summary>What do Trusted Types solve, and what is left out?</summary>
+
+They make sinks such as `innerHTML` reject plain strings, so the review is reduced to the policies that create trusted values. They do not cover every sink, such as navigation to a normal URL, and a policy that returns its input unchanged gives no protection.
+
+</details>

@@ -175,3 +175,35 @@ If you find a key, make the smallest read-only call that proves it is valid, for
 ### Avoiding weak reports
 
 Version banners, missing headers or an internal IP usually have no value on their own. Show what they allow.
+
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>Why is removing an exposed <code>.git</code> folder not enough?</summary>
+
+Anyone may have downloaded it already, and secrets deleted from the current code remain in the history. The credentials that appear in any commit must be rotated, and the access logs reviewed.
+
+</details>
+
+<details>
+<summary>When is a visible software version a vulnerability?</summary>
+
+By itself it is informational. Distributions also backport security patches without changing the version number, so a match with a CVE list proves nothing. The finding is the vulnerability that can be demonstrated on that installation.
+
+</details>
+
+<details>
+<summary>How should a leaked cloud key be validated?</summary>
+
+With the least invasive read-only call, and only if the rules of the engagement allow it. For AWS, `aws sts get-caller-identity` shows which identity the key belongs to. Listing data or permissions goes further than proving that the key is valid, and needs explicit permission.
+
+</details>
+
+<details>
+<summary>How can the <code>TRACE</code> method lead to an access control bypass?</summary>
+
+It returns the request as the server received it, including headers added by the proxy. If one of them carries the client's IP address and the application uses it to identify internal users, sending the same header may give access, unless the proxy overwrites it.
+
+</details>

@@ -224,3 +224,35 @@ InQL (Burp extension), GraphQL Voyager for viewing the schema, `graphw00f` to id
 - Introspection enabled in a public API is usually informative.
 - GraphQL often responds `200` even with errors. Read the `errors` field.
 - A field being in the schema does not mean you can read it. Try it.
+
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>Does disabling introspection fix a GraphQL API?</summary>
+
+No. Error suggestions, the client's JavaScript and guessing can rebuild much of the schema. Authorization must hold when the attacker knows every field. Disabling introspection only slows the reconnaissance.
+
+</details>
+
+<details>
+<summary>How do aliases defeat a limit on login attempts?</summary>
+
+One HTTP request can contain the same mutation many times, each with a different alias. A limit that counts requests sees one. The control has to count operations, or apply inside the function that checks the password.
+
+</details>
+
+<details>
+<summary>Why is authorization on <code>user(id:)</code> not enough?</summary>
+
+The same type can be reached by other paths, such as `post { author { email } }` or `node(id:)`. A check in one resolver does not apply to the others. The rule belongs to the object or field, or to the business layer that all resolvers use.
+
+</details>
+
+<details>
+<summary>Does the type system prevent injection?</summary>
+
+Only in part. An `Int` argument cannot carry SQL, but a `String` or a custom scalar reaches the resolver as the client sent it. If the resolver concatenates it into a query, command or URL, the usual injection applies.
+
+</details>

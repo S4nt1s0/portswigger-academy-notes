@@ -197,6 +197,38 @@ Test with **two accounts of your own**: visit the URL with account A, and reques
 
 Never use real victims. Always add a unique cache buster, so you do not store your page at a URL used by others.
 
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>How does web cache deception differ from web cache poisoning?</summary>
+
+In deception, the cache stores the victim's private response and the attacker reads it. In poisoning, the cache stores a response manipulated by the attacker and the victim receives it. One breaks confidentiality directly, and the other delivers an attack.
+
+</details>
+
+<details>
+<summary>What role do path delimiters play?</summary>
+
+The origin and the cache may disagree on where the path ends. In `/account;x.css`, a Java framework may treat `;x.css` as a path parameter and return `/account`, while the cache sees a `.css` file and stores it.
+
+</details>
+
+<details>
+<summary>The private page sends <code>Cache-Control: private</code>. Can it still be stored?</summary>
+
+Yes, if a cache rule ignores the header. CDNs allow rules based on extension or folder that override the origin's instructions. The configuration of the cache has to be checked together with the headers of the application.
+
+</details>
+
+<details>
+<summary>How can the finding be proved without affecting other users?</summary>
+
+Use two accounts of the tester and a unique URL. The first account opens the link, and a client without a session then requests the same URL. If it receives the first account's data, the attack is proved. A header such as `X-Cache: hit` is only an indication.
+
+</details>
+
 ## References
 
 - Gotta Cache 'em all: bending the rules of web cache exploitation

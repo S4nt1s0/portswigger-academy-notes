@@ -240,6 +240,38 @@ If both `.` and `_` are blocked:
 - `{{7*7}}` = `49` can also come from the **browser** (AngularJS, Vue). Look at the raw response in Burp: if you see `{{7*7}}`, it is client-side template injection.
 - Use unusual operations such as `{{1337*7331}}`, because `49` may appear by chance.
 
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary><code>{{7*7}}</code> shows <code>49</code> in the browser. How can server-side and client-side injection be told apart?</summary>
+
+Look at the raw HTTP response. If it already contains `49`, the server evaluated the expression. If it contains `{{7*7}}`, a framework such as AngularJS did it in the browser, and the impact is similar to XSS.
+
+</details>
+
+<details>
+<summary>Why is escaping HTML characters not a fix?</summary>
+
+The engine evaluates the expression on the server before any output is encoded, and a payload such as `{{7*7}}` has no HTML characters. The input must be passed as data to a fixed template, so that it never becomes part of the code.
+
+</details>
+
+<details>
+<summary>What impact remains when code execution is not possible?</summary>
+
+The template can still access the objects that the application passes to it. That may include secrets such as a signing key, which allows forging sessions, or methods that read files or change data.
+
+</details>
+
+<details>
+<summary>Why is a sandbox a weak main defence?</summary>
+
+It must block every route from the exposed objects to a dangerous function, and one method that was not considered is enough. Each object that the developer adds opens new routes. An engine without logic, together with isolation of the rendering process, gives a smaller surface.
+
+</details>
+
 ## References
 
 - Server-Side Template Injection: RCE for the Modern Web App

@@ -267,6 +267,38 @@ If the application builds `redirect_uri` or its callback address with `Host`, th
 - For reset poisoning, prove it with **the email you received**, on your own account.
 - A DNS lookup in Collaborator without HTTP is not enough to state that there is SSRF.
 
+## Review questions
+
+Self-check questions on the causes, limits and defences of this topic. Click one to see its answer.
+
+<details>
+<summary>A page reflects the <code>Host</code> header. Why is that not enough for a finding?</summary>
+
+A normal browser sets `Host` from the URL, so an attacker cannot change it in the victim's request. It needs a second component: a cache that stores the response, an email with the generated link, or a proxy that routes with that value.
+
+</details>
+
+<details>
+<summary>The application validates <code>Host</code>. Why test <code>X-Forwarded-Host</code> as well?</summary>
+
+Many frameworks use it to build URLs when they are behind a proxy, and may give it priority. If the proxy does not remove the client's value, the validated header is not the one that matters.
+
+</details>
+
+<details>
+<summary>What does an absolute URL in the request line test?</summary>
+
+Whether two components choose the host from different places. The specification says that the host of an absolute URL takes priority over `Host`. If the front end validates one and the application or the router uses the other, the validation is avoided.
+
+</details>
+
+<details>
+<summary>Why must each request on a connection be validated?</summary>
+
+Some front ends check the host only in the first request and assume that the rest go to the same site. A valid request followed by one with an internal host, over the same connection, then reaches the internal system.
+
+</details>
+
 ## References
 
 - Cracking the lens: targeting HTTP's hidden attack-surface

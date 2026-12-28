@@ -1,0 +1,29 @@
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Evidence and tool output that may contain client data
+*.burp
+*.har
+*.pcap
+*.pcapng
+loot/
+evidence/
+
+# Local files
+.claude/
+.vscode/
+.idea/
+.obsidian/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+*.bak
+*.zip

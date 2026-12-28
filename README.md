@@ -1,0 +1,150 @@
+# Web security notes
+
+Compact reference notes on web vulnerabilities: how to detect each one, how to exploit it with minimal payloads, and how to fix it.
+
+They summarize the topics of the Web Security Academy by [PortSwigger](https://portswigger.net/) in one note per technique, 32 in total, with additions from outside the Academy.
+
+> [!IMPORTANT]
+> This is an unofficial project. It is not affiliated with, sponsored by or endorsed by PortSwigger. See [Credits](#credits).
+
+> [!WARNING]
+> Only test systems that you own or have written permission to test.
+
+## Contents
+
+- [How to use these notes](#how-to-use-these-notes)
+- [If I see X, I try Y](#if-i-see-x-i-try-y)
+- [Topics](#topics)
+- [Scope and limits](#scope-and-limits)
+- [Credits](#credits)
+
+## How to use these notes
+
+Start with [If I see X, I try Y](#if-i-see-x-i-try-y) when you have a clue but not a technique, or go to [Topics](#topics) if you already know what you are looking for.
+
+| Section of each note | What it contains |
+| --- | --- |
+| Description | What it is, why it happens and its variants |
+| How to detect it | Tests in order, and what each result means |
+| How to fix or prevent it | Measures, with vulnerable and fixed code in most notes |
+| Techniques and payloads | When each technique applies, how to identify it, and a minimal payload |
+| Beyond the Academy | Extra techniques, tools and common false positives |
+| References | PortSwigger research cited by the topic, by title, when there is any |
+
+Replace placeholders such as `TARGET`, `COLLABORATOR` and `EXPLOIT-SERVER` with your own values. Each note lists the ones it uses.
+
+## If I see X, I try Y
+
+### Inputs
+
+| I see | I try |
+| --- | --- |
+| A parameter with a URL or a hostname | [SSRF](server-side/ssrf.md), open redirect ([DOM-based](client-side/dom-based.md)) |
+| A parameter with a file name | [Path traversal](server-side/path-traversal.md) |
+| A numeric ID or GUID | [Access control](server-side/access-control.md) |
+| My text in the HTML | [XSS](client-side/xss.md), [SSTI](advanced/ssti.md) |
+| An error or change when adding `'` | [SQL injection](server-side/sql-injection.md), [NoSQL injection](server-side/nosql-injection.md) |
+| A JSON body | [NoSQL injection](server-side/nosql-injection.md), [API testing](server-side/api-testing.md) (mass assignment), [Prototype pollution](advanced/prototype-pollution.md) |
+| XML, SVG, DOCX or SOAP | [XXE injection](server-side/xxe.md) |
+| A function that uses system tools (ping, email, conversion) | [OS command injection](server-side/os-command-injection.md) |
+| A file upload | [File upload](server-side/file-upload.md) |
+| Prices, quantities, coupons or steps | [Business logic](server-side/business-logic.md), [Race conditions](server-side/race-conditions.md) |
+| A "one time only" limit | [Race conditions](server-side/race-conditions.md) |
+
+### Sessions and identity
+
+| I see | I try |
+| --- | --- |
+| A login, 2FA or password reset | [Authentication](server-side/authentication.md), [Host header](advanced/http-host-header.md) |
+| A token that starts with `eyJ` | [JWT](advanced/jwt.md) |
+| "Log in with..." or `redirect_uri` | [OAuth](advanced/oauth.md) |
+| A cookie that starts with `rO0`, `O:`, `gASV` or `BAh` | [Insecure deserialization](advanced/insecure-deserialization.md) |
+| A sensitive action without a token | [CSRF](client-side/csrf.md) |
+| A page that can be put in an `iframe` | [Clickjacking](client-side/clickjacking.md) |
+| `Access-Control-Allow-Credentials: true` | [CORS](client-side/cors.md) |
+
+### Infrastructure
+
+| I see | I try |
+| --- | --- |
+| `X-Cache`, `Age` or `CF-Cache-Status` | [Web cache poisoning](advanced/web-cache-poisoning.md), [Web cache deception](server-side/web-cache-deception.md) |
+| A proxy or CDN in front of the server | [Request smuggling](advanced/http-request-smuggling.md), [Host header](advanced/http-host-header.md) |
+| My domain reflected when changing `Host` | [Host header](advanced/http-host-header.md) |
+| Verbose errors, `.git`, backups | [Information disclosure](server-side/information-disclosure.md) |
+| `/admin` returns 401 or 403 | [Access control](server-side/access-control.md), [Request smuggling](advanced/http-request-smuggling.md) |
+
+### Specific technologies
+
+| I see | I try |
+| --- | --- |
+| `/graphql` or `query` in the body | [GraphQL](advanced/graphql.md) |
+| `/api`, Swagger or OpenAPI | [API testing](server-side/api-testing.md) |
+| `101 Switching Protocols` | [WebSockets](client-side/websockets.md) |
+| `postMessage`, `location.hash`, `innerHTML` in the JavaScript | [DOM-based vulnerabilities](client-side/dom-based.md) |
+| Node.js or functions that merge objects | [Prototype pollution](advanced/prototype-pollution.md) |
+| A chat or an AI assistant | [Web LLM attacks](advanced/web-llm.md) |
+| `/mcp` or JSON-RPC with `tools/list` | [MCP](advanced/mcp.md) |
+| Data in unusual formats or encodings | [Essential skills](advanced/essential-skills.md) |
+
+## Topics
+
+### Server-side
+
+| Topic | Labs |
+| --- | --- |
+| [Access control and IDOR](server-side/access-control.md) | 13 |
+| [API testing](server-side/api-testing.md) | 5 |
+| [Authentication vulnerabilities](server-side/authentication.md) | 14 |
+| [Business logic vulnerabilities](server-side/business-logic.md) | 12 |
+| [File upload vulnerabilities](server-side/file-upload.md) | 7 |
+| [Information disclosure](server-side/information-disclosure.md) | 5 |
+| [NoSQL injection](server-side/nosql-injection.md) | 4 |
+| [OS command injection](server-side/os-command-injection.md) | 5 |
+| [Path traversal](server-side/path-traversal.md) | 6 |
+| [Race conditions](server-side/race-conditions.md) | 6 |
+| [SQL injection (SQLi)](server-side/sql-injection.md) | 18 |
+| [Server-side request forgery (SSRF)](server-side/ssrf.md) | 7 |
+| [Web cache deception](server-side/web-cache-deception.md) | 5 |
+| [XML external entity (XXE) injection](server-side/xxe.md) | 9 |
+
+### Client-side
+
+| Topic | Labs |
+| --- | --- |
+| [Clickjacking](client-side/clickjacking.md) | 5 |
+| [Cross-origin resource sharing (CORS)](client-side/cors.md) | 3 |
+| [Cross-site request forgery (CSRF)](client-side/csrf.md) | 11 |
+| [Cross-site scripting (XSS)](client-side/xss.md) | 30 |
+| [DOM-based vulnerabilities](client-side/dom-based.md) | 7 |
+| [WebSockets](client-side/websockets.md) | 3 |
+
+### Advanced
+
+| Topic | Labs |
+| --- | --- |
+| [Essential skills](advanced/essential-skills.md) | 2 |
+| [GraphQL API vulnerabilities](advanced/graphql.md) | 5 |
+| [HTTP Host header attacks](advanced/http-host-header.md) | 7 |
+| [HTTP request smuggling](advanced/http-request-smuggling.md) | 22 |
+| [Insecure deserialization](advanced/insecure-deserialization.md) | 10 |
+| [JWT attacks](advanced/jwt.md) | 8 |
+| [MCP server vulnerabilities](advanced/mcp.md) | 6 |
+| [OAuth authentication vulnerabilities](advanced/oauth.md) | 6 |
+| [Prototype pollution](advanced/prototype-pollution.md) | 10 |
+| [Server-side template injection (SSTI)](advanced/ssti.md) | 7 |
+| [Web cache poisoning](advanced/web-cache-poisoning.md) | 13 |
+| [Web LLM attacks](advanced/web-llm.md) | 8 |
+
+## Scope and limits
+
+- The notes cover the 279 labs that the Academy had in December 2026. Each lab is cited by name under the technique it practises.
+- They are not lab solutions. Each payload shows one idea. Names and parameters are examples: most are different from those in the labs, although common ones may match.
+- Six labs have no written solution from PortSwigger: four on AI-powered scanners, *0.CL request smuggling*, and *Discovering vulnerabilities quickly with targeted scanning*. Their notes are based on the theory and the lab description.
+- Behaviour changes between versions of browsers, frameworks and servers. Check it on your target before you report a finding.
+
+## Credits
+
+- The topics, the labs and the original learning material are the work of [PortSwigger](https://portswigger.net/) and the authors of the Web Security Academy. All rights to that material belong to them. To learn these techniques properly, use the original and do the labs.
+- The research articles listed under "References" belong to their authors.
+- PortSwigger, Burp Suite and Web Security Academy are names of PortSwigger Ltd, used here only to identify the source.
+- The notes were written with the help of AI. If you find a mistake, please open an issue.

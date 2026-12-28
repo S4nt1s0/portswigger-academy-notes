@@ -307,4 +307,4 @@ Some frameworks choose the parser from the `Content-Type`, so the same endpoint 
 
 ## References
 
-- Top 10 web hacking techniques of 2018 (#7, local DTD reuse)
+- [Top 10 web hacking techniques of 2018 (#7, local DTD reuse)](https://portswigger.net/research/top-10-web-hacking-techniques-of-2018)

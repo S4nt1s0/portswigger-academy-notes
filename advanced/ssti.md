@@ -274,4 +274,4 @@ It must block every route from the exposed objects to a dangerous function, and 
 
 ## References
 
-- Server-Side Template Injection: RCE for the Modern Web App
+- [Server-Side Template Injection: RCE for the Modern Web App](https://portswigger.net/research/server-side-template-injection)

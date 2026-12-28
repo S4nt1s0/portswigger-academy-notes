@@ -303,4 +303,4 @@ With a state machine on the server that lists the permitted transitions and chec
 
 ## References
 
-- Splitting the Email Atom: Exploiting Parsers to Bypass Access Controls
+- [Splitting the Email Atom: Exploiting Parsers to Bypass Access Controls](https://portswigger.net/research/splitting-the-email-atom)

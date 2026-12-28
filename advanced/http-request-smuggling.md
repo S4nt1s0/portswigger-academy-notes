@@ -570,8 +570,8 @@ It stops one user's bytes from reaching another user's request. Request tunnelli
 
 ## References
 
-- HTTP desync attacks: Request smuggling reborn
-- HTTP/2: The sequel is always worse
-- Browser-powered desync attacks: A new frontier in HTTP request smuggling
-- HTTP/1.1 Must Die
-- HTTP Request Smuggler (blog demo)
+- [HTTP desync attacks: Request smuggling reborn](https://portswigger.net/research/http-desync-attacks-request-smuggling-reborn)
+- [HTTP/2: The sequel is always worse](https://portswigger.net/research/http2)
+- [Browser-powered desync attacks: A new frontier in HTTP request smuggling](https://portswigger.net/research/browser-powered-desync-attacks)
+- [HTTP/1.1 Must Die](https://portswigger.net/research/http1-must-die)
+- [HTTP Request Smuggler (blog demo)](https://portswigger.net/research/http-desync-attacks-request-smuggling-reborn#demo)

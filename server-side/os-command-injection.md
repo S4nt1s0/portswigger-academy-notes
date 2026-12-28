@@ -234,4 +234,4 @@ In command injection, the input reaches the operating system's shell. In code in
 
 ## References
 
-- Hunting asynchronous vulnerabilities
+- [Hunting asynchronous vulnerabilities](https://portswigger.net/research/hunting-asynchronous-vulnerabilities)

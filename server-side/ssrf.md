@@ -341,7 +341,7 @@ Validation depends on two components reading the URL in the same way, and on eve
 
 ## References
 
-- A new era of SSRF (Top 10 web hacking techniques of 2017)
-- Cracking the lens: Targeting auxiliary systems
-- Cracking the lens: Remote client exploits
-- URL validation bypass cheat sheet
+- [A new era of SSRF (Top 10 web hacking techniques of 2017)](https://portswigger.net/research/top-10-web-hacking-techniques-of-2017)
+- [Cracking the lens: Targeting auxiliary systems](https://portswigger.net/research/cracking-the-lens-targeting-https-hidden-attack-surface#aux)
+- [Cracking the lens: Remote client exploits](https://portswigger.net/research/cracking-the-lens-targeting-https-hidden-attack-surface#remoteclient)
+- [URL validation bypass cheat sheet](https://portswigger.net/web-security/ssrf/url-validation-bypass-cheat-sheet)

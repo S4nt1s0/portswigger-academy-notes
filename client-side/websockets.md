@@ -198,4 +198,4 @@ Authorization in each message. A user may subscribe to another user's channel, c
 
 ## References
 
-- OAST: out-of-band application security testing
+- [OAST: out-of-band application security testing](https://portswigger.net/blog/oast-out-of-band-application-security-testing)

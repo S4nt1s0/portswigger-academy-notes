@@ -260,4 +260,4 @@ It protects only one process. With several workers or servers, each one has its 
 
 ## References
 
-- Smashing the state machine: The true potential of web race conditions
+- [Smashing the state machine: The true potential of web race conditions](https://portswigger.net/research/smashing-the-state-machine)

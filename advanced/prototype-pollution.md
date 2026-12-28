@@ -371,5 +371,5 @@ Only that this gadget is not available. Gadgets depend on the versions of Node.j
 
 ## References
 
-- Widespread prototype pollution gadgets
-- Server-side prototype pollution: Black-box detection without the DoS
+- [Widespread prototype pollution gadgets](https://portswigger.net/research/widespread-prototype-pollution-gadgets)
+- [Server-side prototype pollution: Black-box detection without the DoS](https://portswigger.net/research/server-side-prototype-pollution)

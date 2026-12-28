@@ -301,5 +301,5 @@ Some front ends check the host only in the first request and assume that the res
 
 ## References
 
-- Cracking the lens: targeting HTTP's hidden attack-surface
-- Browser-Powered Desync Attacks: A New Frontier in HTTP Request Smuggling
+- [Cracking the lens: targeting HTTP's hidden attack-surface](https://portswigger.net/research/cracking-the-lens-targeting-https-hidden-attack-surface)
+- [Browser-Powered Desync Attacks: A New Frontier in HTTP Request Smuggling](https://portswigger.net/research/browser-powered-desync-attacks)

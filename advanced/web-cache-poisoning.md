@@ -380,5 +380,5 @@ It only separates entries in a cache that uses it in the key. An application wit
 
 ## References
 
-- Practical Web Cache Poisoning
-- Web Cache Entanglement: Novel Pathways to Poisoning
+- [Practical Web Cache Poisoning](https://portswigger.net/research/practical-web-cache-poisoning)
+- [Web Cache Entanglement: Novel Pathways to Poisoning](https://portswigger.net/research/web-cache-entanglement)

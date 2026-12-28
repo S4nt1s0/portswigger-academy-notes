@@ -315,4 +315,4 @@ Only if the JSON contains plain data. Libraries that read a class name from the 
 
 ## References
 
-- Top 10 web hacking techniques of 2018 (#6, PHAR deserialization)
+- [Top 10 web hacking techniques of 2018 (#6, PHAR deserialization)](https://portswigger.net/research/top-10-web-hacking-techniques-of-2018)

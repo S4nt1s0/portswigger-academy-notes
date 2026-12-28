@@ -418,4 +418,4 @@ The same value may reach an `UPDATE` or `DELETE`, where a condition that is alwa
 
 ## References
 
-- SQL injection cheat sheet
+- [SQL injection cheat sheet](https://portswigger.net/web-security/sql-injection/cheat-sheet)

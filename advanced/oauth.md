@@ -285,4 +285,4 @@ An email can be unverified, change or be assigned to another person, and not all
 
 ## References
 
-- Hidden OAuth Attack Vectors
+- [Hidden OAuth Attack Vectors](https://portswigger.net/research/hidden-oauth-attack-vectors)

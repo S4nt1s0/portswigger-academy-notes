@@ -280,4 +280,4 @@ Yes. The user may be allowed to access the object but not all of its properties.
 
 ## References
 
-- Backslash Powered Scanning: hunting unknown vulnerability classes
+- [Backslash Powered Scanning: hunting unknown vulnerability classes](https://portswigger.net/research/backslash-powered-scanning-hunting-unknown-vulnerability-classes)

@@ -476,13 +476,13 @@ Through code that is already trusted. If a script with a valid nonce creates ano
 
 ## References
 
-- alert() is dead, long live print()
-- XSS in hidden input fields
-- XSS without parentheses and semi-colons
-- XSS without HTML: Client-Side Template Injection with AngularJS
-- AngularJS CSP bypass in 56 characters
-- Evading CSP with DOM-based dangling markup
-- Bypassing CSP with policy injection
-- Detecting and exploiting path-relative stylesheet import (PRSSI) vulnerabilities
-- Documenting the impossible: Unexploitable XSS labs
-- Redefining impossible: XSS without arbitrary JavaScript
+- [alert() is dead, long live print()](https://portswigger.net/research/alert-is-dead-long-live-print)
+- [XSS in hidden input fields](https://portswigger.net/research/xss-in-hidden-input-fields)
+- [XSS without parentheses and semi-colons](https://portswigger.net/research/xss-without-parentheses-and-semi-colons)
+- [XSS without HTML: Client-Side Template Injection with AngularJS](https://portswigger.net/research/xss-without-html-client-side-template-injection-with-angularjs)
+- [AngularJS CSP bypass in 56 characters](https://portswigger.net/research/angularjs-csp-bypass-in-56-characters)
+- [Evading CSP with DOM-based dangling markup](https://portswigger.net/research/evading-csp-with-dom-based-dangling-markup)
+- [Bypassing CSP with policy injection](https://portswigger.net/research/bypassing-csp-with-policy-injection)
+- [Detecting and exploiting path-relative stylesheet import (PRSSI) vulnerabilities](https://portswigger.net/research/detecting-and-exploiting-path-relative-stylesheet-import-prssi-vulnerabilities)
+- [Documenting the impossible: Unexploitable XSS labs](https://portswigger.net/research/documenting-the-impossible-unexploitable-xss-labs)
+- [Redefining impossible: XSS without arbitrary JavaScript](https://portswigger.net/research/redefining-impossible-xss-without-arbitrary-javascript)

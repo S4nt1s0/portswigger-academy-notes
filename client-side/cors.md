@@ -233,4 +233,4 @@ The response depends on a request header that is not part of the cache key by de
 
 ## References
 
-- Exploiting CORS misconfigurations for Bitcoins and bounties
+- [Exploiting CORS misconfigurations for Bitcoins and bounties](https://portswigger.net/research/exploiting-cors-misconfigurations-for-bitcoins-and-bounties)

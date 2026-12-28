@@ -231,4 +231,4 @@ Use two accounts of the tester and a unique URL. The first account opens the lin
 
 ## References
 
-- Gotta Cache 'em all: bending the rules of web cache exploitation
+- [Gotta Cache 'em all: bending the rules of web cache exploitation](https://portswigger.net/research/gotta-cache-em-all)

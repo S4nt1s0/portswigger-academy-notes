@@ -1,0 +1,8 @@
+config:
+  MD013: false # One line per paragraph
+  MD028: false # Two GitHub alerts in a row
+  MD029: false # Numbered lists continue after a code block
+  MD033:
+    allowed_elements: [details, summary, code] # Review questions
+  MD036: false # Bold labels inside a section
+  MD038: false # Payloads where a trailing space matters

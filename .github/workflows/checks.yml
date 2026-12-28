@@ -36,6 +36,7 @@ jobs:
         with:
           persist-credentials: false
       # Links inside code blocks are payloads: lychee ignores them by default.
+      # The badge is excluded: without a session, it returns 404 while the repository is private.
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          args: --no-progress --include-fragments --max-concurrency 4 --max-retries 3 './**/*.md'
+          args: --no-progress --include-fragments --max-concurrency 4 --max-retries 3 --exclude 'github\.com/S4nt1s0/portswigger-academy-notes/actions' './**/*.md'

@@ -1,8 +1,16 @@
 # PortSwigger Academy notes (unofficial)
 
-Compact reference notes on web vulnerabilities: how to detect each one, how to exploit it with minimal payloads, and how to fix it.
+[![Checks](https://github.com/S4nt1s0/portswigger-academy-notes/actions/workflows/checks.yml/badge.svg)](https://github.com/S4nt1s0/portswigger-academy-notes/actions/workflows/checks.yml)
 
-They summarize the topics of the Web Security Academy by [PortSwigger](https://portswigger.net/) in one note per technique, 32 in total, with additions from outside the Academy.
+Cheat sheets on web vulnerabilities for pentesting with Burp Suite and for preparing the BSCP exam: how to detect each vulnerability, how to exploit it with minimal payloads, and how to fix it.
+
+They summarize the topics of the Web Security Academy by [PortSwigger](https://portswigger.net/), with one note per topic, 32 in total. They also add:
+
+- **Common false positives**, in most notes: what looks like a vulnerability but is not, and what evidence proves it.
+- **Vulnerable and fixed code**, in most notes, to explain the cause and the solution.
+- **AI attack surface:** [MCP servers](advanced/mcp.md), including the 2026-07-28 version of the protocol, and [web LLM attacks](advanced/web-llm.md).
+
+To see what a note looks like, open [HTTP request smuggling](advanced/http-request-smuggling.md) or [SQL injection](server-side/sql-injection.md).
 
 > [!IMPORTANT]
 > This is an unofficial project. It is not affiliated with, sponsored by or endorsed by PortSwigger. See [Credits](#credits).

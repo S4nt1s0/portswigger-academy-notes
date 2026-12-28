@@ -128,7 +128,7 @@ Lab: Authentication bypass via information disclosure (Apprentice)
 **When:** `/.git/HEAD` returns `ref: refs/heads/...`.
 
 ```bash
-wget -r https://TARGET/.git/
+wget -r -np https://TARGET/.git/
 cd TARGET && git log --oneline
 git show COMMIT
 ```

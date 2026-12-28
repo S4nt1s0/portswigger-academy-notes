@@ -103,6 +103,7 @@ Lab: Exploiting an API endpoint using documentation (Apprentice)
 
 ```http
 OPTIONS /api/products/1/price HTTP/1.1
+Host: TARGET
 ```
 
 Follow the errors until you complete the request: log in, add the content type, send `{}`, add the missing field.

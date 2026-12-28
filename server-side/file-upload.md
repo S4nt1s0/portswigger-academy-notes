@@ -139,7 +139,7 @@ exploit.pHp              case
 exploit.php.jpg          double extension
 exploit.php.             trailing dot or space (Windows)
 exploit%2Ephp            encoded dot
-exploit.asp;.jpg         semicolon
+exploit.asp;.jpg         semicolon (IIS 6)
 exploit.p.phphp          the filter removes ".php" once
 exploit.php5  .shtml     less common extensions
 ```
@@ -212,8 +212,9 @@ Additions that do not come from the Academy.
 ### Extensions by technology
 
 ```text
-PHP:      .php3 .php4 .php5 .php7 .phtml .phar .pht .inc
-ASP.NET:  .aspx .ashx .asmx .cer .asa .config
+PHP:      .php3 .php4 .php5 .php7 .phtml .phar .pht
+ASP.NET:  .aspx .ashx .asmx .config
+ASP:      .asp .asa .cer          (classic ASP, old IIS)
 Java:     .jsp .jspx .jsw .war
 Other:    .shtml .cgi .pl
 ```

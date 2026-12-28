@@ -159,7 +159,7 @@ Lab: JWT authentication bypass via jku header injection (Practitioner)
 {"alg":"HS256","kid":"../../../../../../../dev/null"}
 ```
 
-In JWT Editor, use a symmetric key with an empty `k`. Any file with content you know also works.
+JWT Editor may refuse to sign with an empty key. Use a symmetric key with `"k":"AA=="` (one null byte): HMAC pads short keys with zeros, so the signature is the same. Any file with content you know also works.
 
 If `kid` is searched in a database, try SQL injection to return a key you choose:
 

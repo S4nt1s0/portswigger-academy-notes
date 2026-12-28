@@ -92,7 +92,7 @@ Lab: Exploiting XXE using external entities to retrieve files (Apprentice)
 <!DOCTYPE foo [ <!ENTITY xxe SYSTEM "http://169.254.169.254/latest/meta-data/"> ]>
 ```
 
-The response shows one level at a time. Add each name to the URL to go deeper.
+The response shows one level at a time. Add each name to the URL to go deeper. This metadata example works only with AWS IMDSv1: IMDSv2 needs a `PUT` request and a header, which an external entity cannot send.
 
 Lab: Exploiting XXE to perform SSRF attacks (Apprentice)
 

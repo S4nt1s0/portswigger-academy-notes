@@ -19,7 +19,7 @@ The attacker's page makes the victim's browser send a request to a site where th
 | Direction | One-way: you send but cannot read | Two-way: you send and read |
 | Reach | Only unprotected actions | Almost everything the victim can do |
 
-An XSS anywhere on the site makes CSRF tokens useless, because the script can read them.
+An XSS on the same origin makes CSRF tokens useless, because the script can read them.
 
 **Site and origin are not the same**
 

@@ -74,11 +74,11 @@ if invoice is None:
 
 ```text
 GET /robots.txt
-GET /administrator-panel
+GET /admin-panel-old
 ```
 
 ```javascript
-if (isAdmin) { adminPanelTag.setAttribute('href', '/admin-yb556'); }
+if (isAdmin) { adminPanelTag.setAttribute('href', '/admin-x7k2q'); }
 ```
 
 Labs:
@@ -219,7 +219,7 @@ Lab: Referer-based access control (Practitioner)
 ```text
 /ADMIN/DELETEUSER
 /admin/deleteUser/
-/admin/deleteUser.anything      (Spring before 5.3)
+/admin/deleteUser.anything
 ```
 
 The last one is suffix pattern matching, which Spring enabled by default before version 5.3.

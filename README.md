@@ -13,7 +13,7 @@ They summarize the topics of the Web Security Academy by [PortSwigger](https://p
 ## Contents
 
 - [How to use these notes](#how-to-use-these-notes)
-- [If I see X, I try Y](#if-i-see-x-i-try-y)
+- [Quick reference](#quick-reference)
 - [Topics](#topics)
 - [Scope and limits](#scope-and-limits)
 - [Credits](#credits)
@@ -21,7 +21,7 @@ They summarize the topics of the Web Security Academy by [PortSwigger](https://p
 
 ## How to use these notes
 
-Start with [If I see X, I try Y](#if-i-see-x-i-try-y) when you have a clue but not a technique, or go to [Topics](#topics) if you already know what you are looking for.
+The [Quick reference](#quick-reference) maps common observations to the related techniques. [Topics](#topics) lists every note by category.
 
 | Section of each note | What it contains |
 | --- | --- |
@@ -34,49 +34,51 @@ Start with [If I see X, I try Y](#if-i-see-x-i-try-y) when you have a clue but n
 
 Replace placeholders such as `TARGET`, `COLLABORATOR` and `EXPLOIT-SERVER` with your own values. Each note lists the ones it uses.
 
-## If I see X, I try Y
+## Quick reference
+
+Common indicators and the techniques usually associated with them. The list is a starting point for testing: it is not exhaustive, and an indicator does not confirm a vulnerability.
 
 ### Inputs
 
-| I see | I try |
+| Indicator | Related techniques |
 | --- | --- |
 | A parameter with a URL or a hostname | [SSRF](server-side/ssrf.md), open redirect ([DOM-based](client-side/dom-based.md)) |
 | A parameter with a file name | [Path traversal](server-side/path-traversal.md) |
 | A numeric ID or GUID | [Access control](server-side/access-control.md) |
-| My text in the HTML | [XSS](client-side/xss.md), [SSTI](advanced/ssti.md) |
+| Input reflected in the HTML | [XSS](client-side/xss.md), [SSTI](advanced/ssti.md) |
 | An error or change when adding `'` | [SQL injection](server-side/sql-injection.md), [NoSQL injection](server-side/nosql-injection.md) |
 | A JSON body | [NoSQL injection](server-side/nosql-injection.md), [API testing](server-side/api-testing.md) (mass assignment), [Prototype pollution](advanced/prototype-pollution.md) |
 | XML, SVG, DOCX or SOAP | [XXE injection](server-side/xxe.md) |
 | A function that uses system tools (ping, email, conversion) | [OS command injection](server-side/os-command-injection.md) |
 | A file upload | [File upload](server-side/file-upload.md) |
 | Prices, quantities, coupons or steps | [Business logic](server-side/business-logic.md), [Race conditions](server-side/race-conditions.md) |
-| A "one time only" limit | [Race conditions](server-side/race-conditions.md) |
+| A single-use or rate limit | [Race conditions](server-side/race-conditions.md) |
 
 ### Sessions and identity
 
-| I see | I try |
+| Indicator | Related techniques |
 | --- | --- |
 | A login, 2FA or password reset | [Authentication](server-side/authentication.md), [Host header](advanced/http-host-header.md) |
 | A token that starts with `eyJ` | [JWT](advanced/jwt.md) |
 | "Log in with..." or `redirect_uri` | [OAuth](advanced/oauth.md) |
 | A cookie that starts with `rO0`, `O:`, `gASV` or `BAh` | [Insecure deserialization](advanced/insecure-deserialization.md) |
 | A sensitive action without a token | [CSRF](client-side/csrf.md) |
-| A page that can be put in an `iframe` | [Clickjacking](client-side/clickjacking.md) |
+| A page that can be framed | [Clickjacking](client-side/clickjacking.md) |
 | `Access-Control-Allow-Credentials: true` | [CORS](client-side/cors.md) |
 
 ### Infrastructure
 
-| I see | I try |
+| Indicator | Related techniques |
 | --- | --- |
 | `X-Cache`, `Age` or `CF-Cache-Status` | [Web cache poisoning](advanced/web-cache-poisoning.md), [Web cache deception](server-side/web-cache-deception.md) |
 | A proxy or CDN in front of the server | [Request smuggling](advanced/http-request-smuggling.md), [Host header](advanced/http-host-header.md) |
-| My domain reflected when changing `Host` | [Host header](advanced/http-host-header.md) |
+| Response that changes with the `Host` header | [Host header](advanced/http-host-header.md) |
 | Verbose errors, `.git`, backups | [Information disclosure](server-side/information-disclosure.md) |
 | `/admin` returns 401 or 403 | [Access control](server-side/access-control.md), [Request smuggling](advanced/http-request-smuggling.md) |
 
 ### Specific technologies
 
-| I see | I try |
+| Indicator | Related techniques |
 | --- | --- |
 | `/graphql` or `query` in the body | [GraphQL](advanced/graphql.md) |
 | `/api`, Swagger or OpenAPI | [API testing](server-side/api-testing.md) |
@@ -141,14 +143,15 @@ Replace placeholders such as `TARGET`, `COLLABORATOR` and `EXPLOIT-SERVER` with 
 - The notes cover the 279 labs that the Academy had in December 2026. Each lab is cited by name under the technique it practises.
 - They are not lab solutions. Each payload shows one idea. Names and parameters are examples: most are different from those in the labs, although common ones may match.
 - Six labs have no written solution from PortSwigger: four on AI-powered scanners, *0.CL request smuggling*, and *Discovering vulnerabilities quickly with targeted scanning*. Their notes are based on the theory and the lab description.
-- Behaviour changes between versions of browsers, frameworks and servers. Check it on your target before you report a finding.
+- The notes are a summary, not a complete methodology. For full coverage, use them together with the original material and a testing standard such as the OWASP Web Security Testing Guide.
+- Behaviour changes between versions of browsers, frameworks and servers. Verify each technique on the target before reporting a finding.
 
 ## Credits
 
 - The topics, the labs and the original learning material are the work of [PortSwigger](https://portswigger.net/) and the authors of the Web Security Academy. All rights to that material belong to them. To learn these techniques properly, use the original and do the labs.
 - The research articles listed under "References" belong to their authors.
 - PortSwigger, Burp Suite and Web Security Academy are names of PortSwigger Ltd, used here only to identify the source.
-- The notes were written with the help of AI. If you find a mistake, please open an issue.
+- The notes were written with the help of AI. Corrections are welcome through issues.
 
 ## License
 

@@ -268,7 +268,7 @@ curl -s https://TARGET/mcp \
 
 ### Avoiding false positives
 
-- JSON-RPC returns HTTP 200 even with errors: look at `error` and `isError` in the body.
+- JSON-RPC errors often arrive with HTTP 200: look at `error` and `isError` in the body.
 - A listed tool is not necessarily callable, and the opposite. Try it.
 - Being able to list tools without a token may be intentional. What matters is what you can execute.
 - Before calling tools that delete or send something, use a test account.

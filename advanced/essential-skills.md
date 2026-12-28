@@ -119,10 +119,10 @@ Additions that do not come from the Academy.
 
 ### Questions for an unknown target
 
-1. Where does my input appear: in this response, on another page, in an email, or nowhere?
+1. Where does the input appear: in this response, on another page, in an email, or nowhere?
 2. What changes with `'`, `"`, `<`, `{{7*7}}`, `../`, `%00`, and a very long value?
 3. Which component processes it: database, file system, browser, another server?
-4. What happens if I remove the parameter, repeat it, or change its type (`a[]=1`, JSON instead of a form)?
+4. What happens if the parameter is removed, repeated or changed to another type (`a[]=1`, JSON instead of a form)?
 5. Does another role see or do the same thing?
 
 ### Initial test string

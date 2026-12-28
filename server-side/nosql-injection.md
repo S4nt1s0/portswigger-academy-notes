@@ -53,7 +53,7 @@ Take care with conditions that are always true: the same value may reach a delet
 1. **Force the type** of each input. If you expect a string, reject objects.
 2. Use the driver's parameterized queries instead of building strings.
 3. Allowlist the accepted characters and **keys**, so operators cannot get in.
-4. Avoid `$where` and `mapReduce` with user data, or disable server-side JavaScript (`security.javascriptEnabled: false`).
+4. Avoid `$where` and `mapReduce` with user data, or disable server-side JavaScript (`security.javascriptEnabled: false`). `$where` is deprecated since MongoDB 8.0, but it still works.
 
 Vulnerable:
 
@@ -191,11 +191,11 @@ Additions that do not come from the Academy.
 {"$or":[{"username":"admin"},{"username":"root"}]}
 ```
 
-`$nin` helps enumerate users one by one, excluding those you already know. `$or` is only valid at the top level, so you need control over the keys of the whole filter.
+`$nin` helps enumerate users one by one, excluding those you already know. `$or` is not a field operator: it goes at the level of the filter's keys, or inside another logical operator. You need to control those keys, not only the value of one field.
 
 ### Express turns brackets into objects
 
-With `qs`, the string `user[$ne]=x` becomes `{user: {$ne: 'x'}}`. That is why operator injection also works in URLs, forms and sometimes cookies.
+With the `qs` parser, the string `user[$ne]=x` becomes `{user: {$ne: 'x'}}`. That is why operator injection can also work in URLs and forms. Express 4 uses `qs` for the query string by default. Express 5 uses a simple parser that leaves `user[$ne]` as a plain key, unless the application sets `query parser` to `extended`. JSON bodies are not affected by this change.
 
 ### Mongoose
 

@@ -237,7 +237,7 @@ Lab: Blind SSRF with out-of-band detection (Practitioner)
 
 **Identify:** look at the HTTP interaction in Collaborator. If it carries one of your own headers, such as `User-Agent`, you can deliver a payload to internal hosts through that header.
 
-The payload must also be out-of-band, because you will not see any response. The lab uses Shellshock, which affects old Bash versions behind CGI scripts:
+The payload must also be out-of-band, because you will not see any response. A classic example is Shellshock, which affects old Bash versions behind CGI scripts:
 
 ```http
 GET /item?itemId=1 HTTP/1.1

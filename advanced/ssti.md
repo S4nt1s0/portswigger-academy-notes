@@ -38,7 +38,7 @@ ${{<%[%'"}}%\
 | `<%= 7*7 %>` | `49` | ERB (Ruby) or EJS |
 | `${7*7}` | `49` | Freemarker, Mako and others |
 | `{{7*7}}` | Error that mentions Handlebars | Handlebars does not do operations |
-| `{% debug %}` | Shows the context | Django |
+| `{% debug %}` | Shows the context (in current versions, only with `DEBUG` on) | Django |
 
 Do not trust a single result: several engines share syntax.
 
@@ -135,7 +135,7 @@ Lab: Server-side template injection in an unknown language with a documented exp
 {{settings.SECRET_KEY}}
 ```
 
-With that key you may be able to forge sessions and signed data.
+`settings` is available only if the application passes it to the template. With that key you may be able to forge sessions and signed data.
 
 Lab: Server-side template injection with information disclosure via user-supplied objects (Practitioner)
 

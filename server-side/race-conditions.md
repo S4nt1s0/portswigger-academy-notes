@@ -59,7 +59,7 @@ Fixed, where only one request can change the row:
 
 ```python
 rows = db.execute(
-    "UPDATE coupons SET used = TRUE WHERE id = ? AND used = FALSE", coupon_id
+    "UPDATE coupons SET used = TRUE WHERE id = ? AND used = FALSE", (coupon_id,)
 ).rowcount
 if rows == 1:
     apply_discount(order)

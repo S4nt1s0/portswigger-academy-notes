@@ -242,11 +242,11 @@ Additions that do not come from the Academy.
 
 ### Questions that find real bugs
 
-- What happens if I cancel or refund after using the benefit? Do loyalty points stay?
-- Can I change the cart, the currency or the address between payment and confirmation?
+- What happens after a cancellation or refund once the benefit has been used? Do loyalty points stay?
+- Can the cart, the currency or the address be changed between payment and confirmation?
 - Does the free trial restart with `me+1@example.com` or by deleting the account?
 - Are limits per account, per card, per device, or per session?
-- Can I approve my own request, invite myself, or vote for myself?
+- Can users approve their own requests, invite themselves or vote for themselves?
 - Does the mobile app or an old API version apply the same rules?
 
 ### More unusual values

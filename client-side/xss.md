@@ -325,7 +325,7 @@ Labs:
 /?search=<script>alert(1)</script>&token=;script-src-elem 'unsafe-inline'
 ```
 
-`script-src-elem` takes priority over the existing `script-src`. Works in Chrome.
+`script-src-elem` takes priority over the existing `script-src` for `<script>` elements. Current browsers support it.
 
 Lab: Reflected XSS protected by CSP, with CSP bypass (Expert)
 

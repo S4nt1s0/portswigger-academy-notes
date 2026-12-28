@@ -222,5 +222,5 @@ InQL (Burp extension), GraphQL Voyager for viewing the schema, `graphw00f` to id
 ### Avoiding false positives
 
 - Introspection enabled in a public API is usually informative.
-- GraphQL responds `200` even with errors. Read the `errors` field.
+- GraphQL often responds `200` even with errors. Read the `errors` field.
 - A field being in the schema does not mean you can read it. Try it.
